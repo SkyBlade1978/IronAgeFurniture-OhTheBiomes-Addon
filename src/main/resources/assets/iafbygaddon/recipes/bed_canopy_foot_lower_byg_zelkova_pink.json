@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:zelkovaplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 6
         }
     ],
     "result": {

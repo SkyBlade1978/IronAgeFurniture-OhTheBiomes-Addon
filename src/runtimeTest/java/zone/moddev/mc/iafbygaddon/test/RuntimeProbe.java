@@ -10,8 +10,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntityChest;
@@ -25,9 +23,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
-import zone.moddev.mc.ironagefurniture.api.PaddedBenchColourHelper;
-import zone.moddev.mc.ironagefurniture.api.Enumerations.PaddedBenchColour;
-import zone.moddev.mc.ironagefurniture.api.Enumerations.BenchType;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.PaddedBenchColourHelper;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.PaddedBenchColour;
+import zone.moddev.mc.skysfurniturecore.api.seating.BenchType;
 import zone.moddev.mc.ironagefurniture.api.Blocks.BackBench;
 
 /** Creates and reloads only disposable test worlds, including the old add-on format. */

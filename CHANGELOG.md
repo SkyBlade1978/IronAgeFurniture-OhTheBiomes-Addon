@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0.112021 (unreleased)
+
+- Updated the 27 BYG wood families for Iron Age Furniture 0.5 and Skys Furniture Core.
+- Canopy beds now use a matching carpet along with the wooden bed and plank.
+- The recipe book lists double beds by colour so it can select matching singles.
+
 ## 0.4.0.112021
 
 - Added wingback chairs, thrones, single and double wooden beds, and single and double canopy beds for all 27 BYG wood families.

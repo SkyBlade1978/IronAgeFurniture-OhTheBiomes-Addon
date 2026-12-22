@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:mangroveplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 5
         }
     ],
     "result": {

@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:rowanplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 12
         }
     ],
     "result": {

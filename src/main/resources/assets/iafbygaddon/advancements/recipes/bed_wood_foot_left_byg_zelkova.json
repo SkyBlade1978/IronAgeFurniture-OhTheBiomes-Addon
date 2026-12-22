@@ -11,7 +11,8 @@
             "conditions": {
                 "items": [
                     {
-                        "item": "iafbygaddon:bed_wood_foot_byg_zelkova"
+                        "item": "iafbygaddon:bed_wood_foot_byg_zelkova",
+                        "nbt": "{Color:\"red\"}"
                     }
                 ]
             }

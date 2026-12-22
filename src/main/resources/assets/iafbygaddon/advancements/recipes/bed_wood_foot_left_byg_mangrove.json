@@ -11,7 +11,8 @@
             "conditions": {
                 "items": [
                     {
-                        "item": "iafbygaddon:bed_wood_foot_byg_mangrove"
+                        "item": "iafbygaddon:bed_wood_foot_byg_mangrove",
+                        "nbt": "{Color:\"red\"}"
                     }
                 ]
             }

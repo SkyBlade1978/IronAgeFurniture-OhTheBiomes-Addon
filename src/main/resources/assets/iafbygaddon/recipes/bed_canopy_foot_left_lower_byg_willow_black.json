@@ -1,0 +1,21 @@
+{
+    "type": "ironagefurniture:matching_upholstery",
+    "group": "iafbygaddon:bed_canopy_foot_left_lower_byg_willow/meta_15",
+    "ingredients": [
+        {
+            "item": "iafbygaddon:bed_canopy_foot_lower_byg_willow",
+            "data": 15,
+            "nbt": "{Color:\"black\"}"
+        },
+        {
+            "item": "iafbygaddon:bed_canopy_foot_lower_byg_willow",
+            "data": 15,
+            "nbt": "{Color:\"black\"}"
+        }
+    ],
+    "result": {
+        "item": "iafbygaddon:bed_canopy_foot_left_lower_byg_willow",
+        "data": 15,
+        "nbt": "{Color:\"black\"}"
+    }
+}

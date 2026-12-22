@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:greatoakplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 3
         }
     ],
     "result": {

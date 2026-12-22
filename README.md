@@ -1,20 +1,20 @@
 # Iron Age Furniture Oh The Biomes Add-On
 
 Bring the forests of Oh The Biomes You'll Go into your home with matching Iron
-Age Furniture. This Forge 1.12.2 Phase 4 update supports all 27 BYG wood families,
+Age Furniture. This Forge 1.12.2 add-on supports all 27 BYG wood families,
 from Aspen and Baobab to Witch Hazel and Zelkova.
 
 Alongside classic and shield chairs, stools and benches, each wood now has
 wingback chairs, thrones, wooden beds and canopy beds. Padded benches, wingback
 chairs, thrones and beds come in all sixteen Minecraft upholstery colours.
-Lighting and metal sconces are supplied by the required Iron Age Furniture
-core, so the add-on does not duplicate them.
+Iron Age Furniture supplies the lighting and metal sconces.
 
 ## Requirements
 
 - Minecraft 1.12.2 and Java 8
 - Forge 14.23.5.2859 or newer in the 14.x series
-- Iron Age Furniture 0.4.0.112021 or newer in the 0.4 series
+- Iron Age Furniture 0.5.0.112021 or newer in the 0.5 series
+- Skys Furniture Core 0.1.0.112021
 - Oh The Biomes You'll Go 1.7.1 or newer in the 1.x series
 
 [Official BYG 1.7.1](https://www.curseforge.com/minecraft/mc-mods/oh-the-biomes-youll-go/files/2833179)
@@ -34,8 +34,9 @@ in Iron Age Furniture's Creative tab, and its recipe-book entries keep different
 woods, designs and colours separate.
 
 Craft a vanilla bed with one matching plank to make a wooden bed in the same
-colour. Add another matching plank to turn it into a canopy bed. Two matching
-single beds make a double bed; their wood, style and colour must agree.
+colour. To make a canopy bed, combine the wooden bed with another plank of
+the same wood and a carpet that matches the bed colour. Two single beds of
+the same wood, style and colour make a double bed.
 Craft any IAF bed with carpet to change its upholstery deliberately.
 
 A wingback chair uses carpet, matching planks and a classic chair. Use a
@@ -83,9 +84,8 @@ exists and the core does not already include it.
 ## For pack makers and contributors
 
 - Mod ID and registry/resource namespace: `iafbygaddon`
-- Maven coordinate: `zone.moddev.mc:iron-age-furniture-oh-the-biomes-addon:0.4.0.112021`
-- Phase 4: 432 block registrations and 405 item registrations
-- Phase 3: 243 block registrations and 243 item registrations
+- Maven coordinate: `zone.moddev.mc:iron-age-furniture-oh-the-biomes-addon:0.5.0.112021`
+- 432 block registrations and 405 item registrations
 
 No new tile-entity IDs are introduced: the add-on uses IAF's colour and shield
 data types. The hidden right-hand canopy partner has no item or Creative entry.

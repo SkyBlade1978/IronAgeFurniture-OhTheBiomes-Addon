@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:cherryplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 3
         }
     ],
     "result": {

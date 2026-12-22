@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:mahogany_planks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 14
         }
     ],
     "result": {

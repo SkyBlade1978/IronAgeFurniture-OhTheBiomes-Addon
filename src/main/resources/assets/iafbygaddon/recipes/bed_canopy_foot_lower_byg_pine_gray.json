@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:pineplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 7
         }
     ],
     "result": {

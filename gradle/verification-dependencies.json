@@ -3,10 +3,10 @@
   "dependencies": [
     {
       "name": "Iron Age Furniture",
-      "version": "0.4.0.112021",
-      "file": "iron-age-furniture-0.4.0.112021.jar",
-      "url": "https://github.com/MinecraftModDevelopmentMods/IronAgeFurniture/releases/download/0.4.0.112021/iron-age-furniture-0.4.0.112021.jar",
-      "sha256": "FBCBBD91F2C9DFAB6701C08577546563AE21AF406DD590AF24807023771FF879"
+      "version": "0.5.0.112021",
+      "file": "iron-age-furniture-0.5.0.112021.jar",
+      "source": "https://github.com/SkyBlade1978/IronAgeFurniture/tree/d9eae2612ae77f06af0986022a8a035e8dc46f87",
+      "sha256": "E0FDF61AC646BB8D2000EA329FA271B98AA625BDF19E449C52C2AB541899A7EA"
     },
     {
       "name": "Oh The Biomes You'll Go",

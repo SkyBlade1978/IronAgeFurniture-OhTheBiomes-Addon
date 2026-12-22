@@ -5,8 +5,19 @@ compiles for Temurin Java 8, and ForgeGradle's Mavenizer preparation needs
 Java 25. The wrapper fixes Gradle at 9.6.1. CI pins the compiler baselines;
 a newer Temurin patch release of the required Java major can be used locally.
 
-The required core jar is downloaded from the IAF GitHub release and checked
-against its SHA-256 before use. Supply the two BYG test jars listed in
+For the 1.12.2 development build, check out these two revisions relative to
+the add-on folder.
+
+- [Skys Furniture Core](https://github.com/SkyBlade1978/SkysFurnitureCore/tree/5bad588098fd4a33f287f0c2fb404495e46e2d02) in `../../SkysFurnitureCore112/SkysFurnitureCore`
+- [Iron Age Furniture](https://github.com/SkyBlade1978/IronAgeFurniture/tree/d9eae2612ae77f06af0986022a8a035e8dc46f87) in `../../IAF112/IronAgeFurniture`
+
+Run `gradlew renameJar` in the Furniture checkout. It builds Core too.
+For other locations, set `-PfurnitureCoreDir=<Core checkout>` when building
+Furniture. Pass `-PfurnitureJar=<Furniture runtime JAR>` and
+`-PfurnitureCoreDevJar=<Core deobf JAR>` to the add-on build.
+The add-on checks the Furniture JAR against its pinned SHA-256.
+
+Supply the two BYG test jars listed in
 `gradle/verification-dependencies.json` under `run-dependencies/artifacts`.
 They are local test dependencies, not redistributed assets.
 

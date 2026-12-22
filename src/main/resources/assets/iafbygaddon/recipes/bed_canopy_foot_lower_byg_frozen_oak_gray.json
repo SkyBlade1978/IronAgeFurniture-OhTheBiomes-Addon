@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:frozenoakplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 7
         }
     ],
     "result": {

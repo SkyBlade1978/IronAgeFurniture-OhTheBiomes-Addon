@@ -1,0 +1,21 @@
+{
+    "type": "ironagefurniture:matching_upholstery",
+    "group": "iafbygaddon:bed_wood_foot_left_byg_cika/meta_7",
+    "ingredients": [
+        {
+            "item": "iafbygaddon:bed_wood_foot_byg_cika",
+            "data": 7,
+            "nbt": "{Color:\"gray\"}"
+        },
+        {
+            "item": "iafbygaddon:bed_wood_foot_byg_cika",
+            "data": 7,
+            "nbt": "{Color:\"gray\"}"
+        }
+    ],
+    "result": {
+        "item": "iafbygaddon:bed_wood_foot_left_byg_cika",
+        "data": 7,
+        "nbt": "{Color:\"gray\"}"
+    }
+}

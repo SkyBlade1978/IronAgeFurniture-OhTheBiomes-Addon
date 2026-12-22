@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:witchhazelplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 15
         }
     ],
     "result": {

@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:hollyplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 10
         }
     ],
     "result": {

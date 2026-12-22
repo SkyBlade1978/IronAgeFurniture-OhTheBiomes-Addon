@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:rainboweucalyptusplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 8
         }
     ],
     "result": {

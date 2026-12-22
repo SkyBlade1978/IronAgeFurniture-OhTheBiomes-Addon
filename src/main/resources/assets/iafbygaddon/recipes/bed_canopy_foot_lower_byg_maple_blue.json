@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:mapleplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 11
         }
     ],
     "result": {

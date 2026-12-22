@@ -36,6 +36,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17.0.1+12'
+      - name: Build the pinned Furniture and Core dependencies
+        uses: ./.github/actions/build-furniture
       - name: Fetch checksum-pinned BYG test jars
         shell: bash
         run: |
@@ -67,9 +69,9 @@ jobs:
             -Dorg.gradle.java.installations.auto-detect=false \
             -Dorg.gradle.java.installations.auto-download=false
           sha256sum \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021.jar \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021-sources.jar \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021-javadoc.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021-sources.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021-javadoc.jar \
             > "$RUNNER_TEMP/artifacts-first.sha256"
           find .gradle/mavenizer \
             -type f \( -name '*.jar' -o -name '*.json' -o -name '*.pom' -o -name '*.module' \) -print0 \
@@ -87,9 +89,9 @@ jobs:
             -Dorg.gradle.java.installations.auto-detect=false \
             -Dorg.gradle.java.installations.auto-download=false
           sha256sum \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021.jar \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021-sources.jar \
-            build/libs/iron-age-furniture-oh-the-biomes-addon-0.4.0.112021-javadoc.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021-sources.jar \
+            build/libs/iron-age-furniture-oh-the-biomes-addon-0.5.0.112021-javadoc.jar \
             > "$RUNNER_TEMP/artifacts-second.sha256"
           diff -u "$RUNNER_TEMP/artifacts-first.sha256" "$RUNNER_TEMP/artifacts-second.sha256"
           find .gradle/mavenizer \
@@ -121,6 +123,8 @@ jobs:
           java-version: '17.0.1+12'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6
+      - name: Build the pinned Furniture and Core dependencies
+        uses: ./.github/actions/build-furniture
       - name: Fetch checksum-pinned BYG test jars
         shell: bash
         run: |

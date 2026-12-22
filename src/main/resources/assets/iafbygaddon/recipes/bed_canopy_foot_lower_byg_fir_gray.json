@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:firplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 7
         }
     ],
     "result": {

@@ -6,7 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import zone.moddev.mc.iafbygaddon.IAFOhTheBiomesAddon;
 import zone.moddev.mc.ironagefurniture.client.model.UpholsteryBakedModel;
-import zone.moddev.mc.ironagefurniture.api.Enumerations.UpholsteryColour;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.UpholsteryColour;
 import java.util.function.Function;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.client.renderer.block.model.IBakedModel;

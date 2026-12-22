@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:baobabplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 14
         }
     ],
     "result": {

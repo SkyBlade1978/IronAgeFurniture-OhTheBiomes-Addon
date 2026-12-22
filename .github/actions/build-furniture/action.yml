@@ -1,0 +1,34 @@
+name: Build Furniture for the add-on
+description: Compile the matching Furniture and Core sources before building the add-on.
+runs:
+  using: composite
+  steps:
+    - name: Check out Skys Furniture Core
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        repository: SkyBlade1978/SkysFurnitureCore
+        ref: 5bad588098fd4a33f287f0c2fb404495e46e2d02
+        path: .ci-dependencies/SkysFurnitureCore
+        persist-credentials: false
+    - name: Check out Iron Age Furniture
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        repository: SkyBlade1978/IronAgeFurniture
+        ref: d9eae2612ae77f06af0986022a8a035e8dc46f87
+        path: .ci-dependencies/IronAgeFurniture
+        persist-credentials: false
+    - name: Build the Furniture runtime and Core development JARs
+      shell: bash
+      run: |
+        set -euo pipefail
+        furniture_version=$(sed -n 's/^ironagefurniture_version=//p' gradle.properties)
+        core_version=$(sed -n 's/^furniture_core_version=//p' gradle.properties)
+        core="$GITHUB_WORKSPACE/.ci-dependencies/SkysFurnitureCore"
+        cd .ci-dependencies/IronAgeFurniture
+        bash ./gradlew renameJar -PfurnitureCoreDir="$core" \
+          --no-daemon --stacktrace --max-workers=2 \
+          -Dorg.gradle.java.installations.paths="$JAVA_HOME,$JAVA_HOME_8_X64,$JAVA_HOME_25_X64" \
+          -Dorg.gradle.java.installations.auto-detect=false \
+          -Dorg.gradle.java.installations.auto-download=false
+        echo "ORG_GRADLE_PROJECT_furnitureJar=$PWD/build/libs/iron-age-furniture-$furniture_version.jar" >> "$GITHUB_ENV"
+        echo "ORG_GRADLE_PROJECT_furnitureCoreDevJar=$core/build/libs-dev/skys-furniture-core-$core_version-deobf.jar" >> "$GITHUB_ENV"

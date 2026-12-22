@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:aspen_planks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 1
         }
     ],
     "result": {

@@ -4,10 +4,10 @@ import java.util.Map;
 
 import zone.moddev.mc.iafbygaddon.IAFOhTheBiomesAddon;
 import zone.moddev.mc.iafbygaddon.init.AddonRegistries;
-import zone.moddev.mc.ironagefurniture.api.Items.ItemBlockPaddedBench;
-import zone.moddev.mc.ironagefurniture.api.Items.ItemBlockUpholsteredFurniture;
-import zone.moddev.mc.ironagefurniture.api.Enumerations.UpholsteryColour;
-import zone.moddev.mc.ironagefurniture.api.UpholsteryColourHelper;
+import zone.moddev.mc.skysfurniturecore.api.item.ItemBlockPaddedBench;
+import zone.moddev.mc.skysfurniturecore.api.item.ItemBlockUpholsteredFurniture;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.UpholsteryColour;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.UpholsteryColourHelper;
 import zone.moddev.mc.ironagefurniture.init.ClientModelInitialiser;
 
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;

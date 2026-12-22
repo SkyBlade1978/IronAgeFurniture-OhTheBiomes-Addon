@@ -32,8 +32,8 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
-import zone.moddev.mc.ironagefurniture.api.Enumerations.UpholsteryColour;
-import zone.moddev.mc.ironagefurniture.api.UpholsteryColourHelper;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.UpholsteryColour;
+import zone.moddev.mc.skysfurniturecore.api.upholstery.UpholsteryColourHelper;
 import zone.moddev.mc.ironagefurniture.api.ShieldChairItemData;
 import zone.moddev.mc.ironagefurniture.api.tile.TileEntityShieldChair;
 
@@ -61,16 +61,19 @@ public final class PhaseFourProbe {
                 ItemStack source = UpholsteryColourHelper.createStack(bed, 1, colour);
                 source.setItemDamage((colour.getItemMetadata() + 1) % 16);
                 Block canopyBlock = block("bed_canopy_foot_lower_" + suffix);
-                craft(canopy, grid(source, planks), canopyBlock, colour);
-                craft(canopy, grid(new ItemStack(bed, 1, colour.getItemMetadata()), planks), canopyBlock, colour);
-                check(!canopy.matches(grid(source, new ItemStack(Blocks.DIRT)), null), "Wrong canopy wood accepted");
-                InventoryCrafting extra = grid(source, planks);
+                ItemStack carpet = new ItemStack(Blocks.CARPET, 1, colour.getCarpetMetadata());
+                check(!canopy.matches(grid(source, planks), null), "Canopy accepted without carpet");
+                craft(canopy, grid(source, planks, carpet), canopyBlock, colour);
+                craft(canopy, grid(new ItemStack(bed, 1, colour.getItemMetadata()), planks, carpet), canopyBlock, colour);
+                check(!canopy.matches(grid(source, new ItemStack(Blocks.DIRT), carpet), null), "Wrong canopy wood accepted");
+                InventoryCrafting extra = grid(source, planks, carpet);
                 extra.setInventorySlotContents(4, new ItemStack(Items.STICK));
                 check(!canopy.matches(extra, null), "Extra canopy ingredient accepted");
                 ItemStack invalid = source.copy();
                 invalid.getTagCompound().setString("Color", "invalid");
-                if (colour == UpholsteryColour.RED) craft(canopy, grid(invalid, planks), canopyBlock, colour);
-                IRecipe pair = recipe("bed_wood_foot_left_" + suffix);
+                if (colour == UpholsteryColour.RED) craft(canopy, grid(invalid, planks, carpet), canopyBlock, colour);
+                String variation = colour == UpholsteryColour.RED ? "" : "_" + colour.getSerializedName();
+                IRecipe pair = recipe("bed_wood_foot_left_" + suffix + variation);
                 craft(pair, grid(source, source), block("bed_wood_foot_left_" + suffix), colour);
                 ItemStack other = UpholsteryColourHelper.createStack(bed, 1,
                         UpholsteryColour.values()[(colour.ordinal() + 1) % 16]);
@@ -128,7 +131,7 @@ public final class PhaseFourProbe {
             } catch (java.io.IOException error) { throw new IllegalStateException(name.toString(), error); }
             ++count;
         }
-        check(count == 2943, "Expected 2943 loaded recipes, found " + count);
+        check(count == 3753, "Expected 3753 loaded recipes, found " + count);
     }
     private static void verifyShield(WorldServer world, EntityPlayer player, String suffix, int index) {
         Block chair = block("chair_wood_ironage_shield_" + suffix);
@@ -190,12 +193,13 @@ public final class PhaseFourProbe {
         check(recipe != null, "Missing recipe " + path);
         return recipe;
     }
-    private static InventoryCrafting grid(ItemStack first, ItemStack second) {
+    private static InventoryCrafting grid(ItemStack first, ItemStack second, ItemStack... extras) {
         InventoryCrafting grid = new InventoryCrafting(new Container() {
             @Override public boolean canInteractWith(EntityPlayer player) { return false; }
         }, 3, 3);
         grid.setInventorySlotContents(0, first.copy());
         grid.setInventorySlotContents(8, second.copy());
+        for (int i = 0; i < extras.length; i++) grid.setInventorySlotContents(1 + i, extras[i].copy());
         return grid;
     }
     private static void check(boolean condition, String message) { RuntimeProbe.check(condition, message); }

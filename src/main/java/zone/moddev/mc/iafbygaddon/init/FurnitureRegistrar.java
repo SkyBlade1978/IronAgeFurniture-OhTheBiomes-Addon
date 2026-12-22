@@ -1,5 +1,11 @@
 package zone.moddev.mc.iafbygaddon.init;
 
+import zone.moddev.mc.ironagefurniture.api.Blocks.SingleWoodBed;
+import zone.moddev.mc.ironagefurniture.api.Blocks.DoubleWoodBed;
+import zone.moddev.mc.ironagefurniture.api.Blocks.SingleCanopyBed;
+import zone.moddev.mc.ironagefurniture.api.Blocks.DoubleCanopyBed;
+import zone.moddev.mc.ironagefurniture.api.Blocks.ShortStool;
+import zone.moddev.mc.ironagefurniture.api.Blocks.TallStool;
 import zone.moddev.mc.iafbygaddon.IAFOhTheBiomesAddon;
 import zone.moddev.mc.ironagefurniture.Ironagefurniture;
 import zone.moddev.mc.ironagefurniture.api.Blocks.BackBench;
@@ -7,13 +13,10 @@ import zone.moddev.mc.ironagefurniture.api.Blocks.Bench;
 import zone.moddev.mc.ironagefurniture.api.Blocks.Chair;
 import zone.moddev.mc.ironagefurniture.api.Blocks.PaddedBackBench;
 import zone.moddev.mc.ironagefurniture.api.Blocks.PaddedBench;
-import zone.moddev.mc.ironagefurniture.api.Blocks.Stool;
 import zone.moddev.mc.ironagefurniture.api.Blocks.ShieldChair;
 import zone.moddev.mc.ironagefurniture.api.Blocks.WingbackChair;
 import zone.moddev.mc.ironagefurniture.api.Blocks.ThroneChair;
-import zone.moddev.mc.ironagefurniture.api.Blocks.MultiBlockWoodBed;
-import zone.moddev.mc.ironagefurniture.api.Blocks.MultiBlockBed;
-import zone.moddev.mc.ironagefurniture.api.Items.ItemBlockPaddedBench;
+import zone.moddev.mc.skysfurniturecore.api.item.ItemBlockPaddedBench;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -48,43 +51,37 @@ public final class FurnitureRegistrar {
 
             register(new Chair(Material.WOOD, classic, 10.0F, 0.25D, 1.0F), classic, false);
             register(new ShieldChair(Material.WOOD, shield, 10.0F, 1.0F), shield, false);
-            register(new Stool(Material.WOOD, shortStool, 10.0F,
-                    false, 0.25D, 1.0F), shortStool, false);
-            register(new Stool(Material.WOOD, tallStool, 10.0F,
-                    true, 0.6D, 1.0F), tallStool, false);
-            register(new Bench(Material.WOOD, bench, 10.0F,
-                    false, 0.25D, 1.0F), bench, false);
-            register(new PaddedBench(Material.WOOD, paddedBench,
-                    10.0F, false, 0.25D, 1.0F), paddedBench, true);
-            register(new Bench(Material.WOOD, logBench, 10.0F,
-                    false, 0.25D, 1.0F), logBench, false);
-            register(new BackBench(Material.WOOD, backBench,
-                    10.0F, false, 0.25D, 1.0F), backBench, false);
-            register(new PaddedBackBench(Material.WOOD, paddedBackBench,
-                    10.0F, false, 0.25D, 1.0F), paddedBackBench, true);
+            register(new ShortStool(Material.WOOD, 10.0F, 1.0F), shortStool, false);
+            register(new TallStool(Material.WOOD, 10.0F, 1.0F), tallStool, false);
+            register(new Bench(Material.WOOD, 10.0F, 1.0F), bench, false);
+            register(new PaddedBench(Material.WOOD, 10.0F, 1.0F), paddedBench, true);
+            register(new Bench(Material.WOOD, 10.0F, 1.0F), logBench, false);
+            register(new BackBench(Material.WOOD, 10.0F, 1.0F), backBench, false);
+            register(new PaddedBackBench(Material.WOOD, 10.0F, 1.0F), paddedBackBench, true);
 
             String wingback = id("wingback", suffix);
             String throne = id("throne", suffix);
-            registerUpholstered(new WingbackChair(Material.WOOD, wingback, 10.0F, 1.0F), wingback, true);
-            registerUpholstered(new ThroneChair(Material.WOOD, throne, 10.0F, 1.0F), throne, true);
+            registerUpholstered(new WingbackChair(Material.WOOD, wingback, 10.0F, 1.0F), wingback);
+            registerUpholstered(new ThroneChair(Material.WOOD, throne, 10.0F, 1.0F), throne);
 
             String wooden = "bed_wood_foot_" + suffix;
             String woodenDouble = "bed_wood_foot_left_" + suffix;
-            registerUpholstered(new MultiBlockWoodBed(Material.WOOD, wooden, 10.0F, 3.0F, false), wooden, true);
-            registerUpholstered(new MultiBlockWoodBed(Material.WOOD, woodenDouble, 10.0F, 6.0F, true), woodenDouble, true);
+            registerUpholstered(new SingleWoodBed(Material.WOOD, 10.0F, 3.0F), wooden);
+            registerUpholstered(new DoubleWoodBed(Material.WOOD, 10.0F, 6.0F), woodenDouble);
 
             String canopy = "bed_canopy_foot_lower_" + suffix;
             String canopyLeft = "bed_canopy_foot_left_lower_" + suffix;
             String canopyRight = "bed_canopy_foot_right_lower_" + suffix;
-            MultiBlockBed single = new MultiBlockBed(Material.WOOD, canopy, 10.0F, 3.0F, MultiBlockBed.SINGLE_SIDE);
-            MultiBlockBed left = new MultiBlockBed(Material.WOOD, canopyLeft, 10.0F, 6.0F, MultiBlockBed.LEFT_SIDE);
-            MultiBlockBed right = new MultiBlockBed(Material.WOOD, canopyRight, 10.0F, 6.0F, MultiBlockBed.RIGHT_SIDE);
-            registerUpholstered(single, canopy, true);
-            registerUpholstered(left, canopyLeft, true);
-            registerUpholstered(right, canopyRight, false);
-            single.setSingleBlock(single);
-            left.setDoubleBlocks(left, right);
-            right.setDoubleBlocks(left, right);
+            SingleCanopyBed single = new SingleCanopyBed(Material.WOOD, 10, 3);
+            DoubleCanopyBed left = new DoubleCanopyBed(Material.WOOD, 10, 6,
+                    new ResourceLocation(IAFOhTheBiomesAddon.MODID, canopyRight));
+
+            registerUpholstered(single, canopy);
+            registerUpholstered(left, canopyLeft);
+            left.getBedDefinition().registerHiddenBlocks(part -> {
+                part.setCreativeTab(null);
+                AddonRegistries.BLOCKS.put(part.getRegistryName().getPath(), part);
+            });
         }
     }
 
@@ -107,21 +104,17 @@ public final class FurnitureRegistrar {
         AddonRegistries.ITEMS.put(path, item);
     }
 
-    private static void registerUpholstered(Block block, String path, boolean visible) {
+    private static void registerUpholstered(Block block, String path) {
         ResourceLocation name = new ResourceLocation(IAFOhTheBiomesAddon.MODID, path);
         block.setRegistryName(name);
         block.setTranslationKey(IAFOhTheBiomesAddon.MODID + "." + path);
         AddonRegistries.BLOCKS.put(path, block);
-        // The right canopy partner is placed by the visible left item, never independently.
-        block.setCreativeTab(null);
-        if (visible) {
-            block.setCreativeTab(Ironagefurniture.ironagefurnitureTab);
-            ItemBlock item = new ItemBlockColouredFurniture(block);
-            item.setRegistryName(name);
-            item.setTranslationKey(IAFOhTheBiomesAddon.MODID + "." + path);
-            item.setMaxStackSize(16);
-            AddonRegistries.ITEMS.put(path, item);
-        }
+        block.setCreativeTab(Ironagefurniture.ironagefurnitureTab);
+        ItemBlock item = new ItemBlockColouredFurniture(block);
+        item.setRegistryName(name);
+        item.setTranslationKey(IAFOhTheBiomesAddon.MODID + "." + path);
+        item.setMaxStackSize(16);
+        AddonRegistries.ITEMS.put(path, item);
     }
 
 }

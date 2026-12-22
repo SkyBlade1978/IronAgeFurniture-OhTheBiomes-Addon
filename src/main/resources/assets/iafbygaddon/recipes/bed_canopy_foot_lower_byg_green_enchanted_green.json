@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:greenenchantedplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 13
         }
     ],
     "result": {

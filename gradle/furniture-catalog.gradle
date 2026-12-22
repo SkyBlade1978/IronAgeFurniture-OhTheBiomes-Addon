@@ -267,18 +267,22 @@ def renderCatalog = { File root ->
                 recipe: [type: 'ironagefurniture:canopy_bed_upgrade',
                     group: "iafbygaddon:${canopy}/meta_${colour.item}",
                     ingredients: [[item: "iafbygaddon:${wooden}", data: colour.item,
-                                   nbt: "{Color:\"${colour.name}\"}"], planks],
+                                   nbt: "{Color:\"${colour.name}\"}"], planks, [item: 'minecraft:carpet', data: colour.carpet]],
                     result: output(canopy, null, colour.item, "{Color:\"${colour.name}\"}")],
                 criterion: [item: "iafbygaddon:${wooden}", nbt: "{Color:\"${colour.name}\"}"]]
         }
         [[wooden, woodenDouble], [canopy, canopyDouble]].each { pair ->
-            recipes[pair[1]] = [
-                recipe: [type: 'ironagefurniture:matching_upholstery',
-                    group: "iafbygaddon:${pair[1]}/matching_upholstery",
-                    ingredients: [[item: "iafbygaddon:${pair[0]}", data: 32767],
-                                  [item: "iafbygaddon:${pair[0]}", data: 32767]],
-                    result: output(pair[1])],
-                criterion: [item: "iafbygaddon:${pair[0]}"]]
+            colours.each { colour ->
+                String recipeId = colour.name == 'red' ? pair[1] : "${pair[1]}_${colour.name}"
+                String nbt = "{Color:\"${colour.name}\"}"
+                Map single = [item: "iafbygaddon:${pair[0]}", data: colour.item, nbt: nbt]
+                recipes[recipeId] = [
+                    recipe: [type: 'ironagefurniture:matching_upholstery',
+                            group: "iafbygaddon:${pair[1]}/meta_${colour.item}",
+                            ingredients: [single, single],
+                            result: output(pair[1], null, colour.item, nbt)],
+                    criterion: [item: single.item, nbt: nbt]]
+            }
         }
         [wooden, woodenDouble, canopy, canopyDouble].each { bed ->
             recipes["${bed}_recolour"] = [

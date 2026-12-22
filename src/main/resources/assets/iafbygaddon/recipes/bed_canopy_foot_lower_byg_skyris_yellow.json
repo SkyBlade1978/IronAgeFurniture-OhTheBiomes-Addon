@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:skyrisplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 4
         }
     ],
     "result": {

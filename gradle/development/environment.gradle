@@ -1,7 +1,7 @@
 
 import org.gradle.plugins.ide.eclipse.model.SourceFolder
 
-// Development launches use the released IAF API and a separate, checksum-pinned BYG jar.
+// Development launches use the deobfuscated Furniture and Core jars alongside BYG.
 ext.eclipseWorkspaceProjectName = 'IronAgeFurniture-OhTheBiomes-Addon'
 eclipse {
     project {
@@ -112,11 +112,23 @@ ext.excludeCoreRuntime = providers.gradleProperty('excludeCoreRuntime')
 ext.excludeBygRuntime = providers.gradleProperty('excludeBygRuntime')
         .map { it.toBoolean() }
         .getOrElse(false)
+// Furniture's public seat classes inherit from Core. Both must be visible to javac and the game.
+def furnitureCandidate = providers.gradleProperty('furnitureJar')
+        .map { project.file(it) }
+        .getOrElse(file("../../IAF112/IronAgeFurniture/build/libs/iron-age-furniture-${project.ironagefurniture_version}.jar"))
+def furnitureLibrary = providers.gradleProperty('furnitureCoreDevJar')
+        .map { project.file(it) }
+        .getOrElse(file("../../SkysFurnitureCore112/SkysFurnitureCore/build/libs-dev/skys-furniture-core-${project.furniture_core_version}-deobf.jar"))
+
 dependencies {
     implementation forgeMinecraft
-    pinnedCoreArtifact("zone.moddev.mc:iron-age-furniture:${project.ironagefurniture_version}") { transitive = false }
-    compileOnly files(deobfIronAgeFurnitureFile)
-    if (!excludeCoreRuntime) runtimeOnly files(deobfIronAgeFurnitureFile)
+    if (furnitureCandidate.isFile() || providers.gradleProperty('furnitureJar').isPresent()) {
+        pinnedCoreArtifact files(furnitureCandidate)
+    } else {
+        pinnedCoreArtifact("zone.moddev.mc:iron-age-furniture:${project.ironagefurniture_version}") { transitive = false }
+    }
+    compileOnly files(deobfIronAgeFurnitureFile, furnitureLibrary)
+    if (!excludeCoreRuntime) runtimeOnly files(deobfIronAgeFurnitureFile, furnitureLibrary)
     if (!excludeBygRuntime) runtimeOnly files(bygRuntimeJar)
     compileOnly 'org.lwjgl.lwjgl:lwjgl_util:2.9.4-nightly-20150209'
     testImplementation 'junit:junit:4.13.2'

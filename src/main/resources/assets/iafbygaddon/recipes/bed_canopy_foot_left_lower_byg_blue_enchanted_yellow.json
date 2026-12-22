@@ -1,0 +1,21 @@
+{
+    "type": "ironagefurniture:matching_upholstery",
+    "group": "iafbygaddon:bed_canopy_foot_left_lower_byg_blue_enchanted/meta_4",
+    "ingredients": [
+        {
+            "item": "iafbygaddon:bed_canopy_foot_lower_byg_blue_enchanted",
+            "data": 4,
+            "nbt": "{Color:\"yellow\"}"
+        },
+        {
+            "item": "iafbygaddon:bed_canopy_foot_lower_byg_blue_enchanted",
+            "data": 4,
+            "nbt": "{Color:\"yellow\"}"
+        }
+    ],
+    "result": {
+        "item": "iafbygaddon:bed_canopy_foot_left_lower_byg_blue_enchanted",
+        "data": 4,
+        "nbt": "{Color:\"yellow\"}"
+    }
+}

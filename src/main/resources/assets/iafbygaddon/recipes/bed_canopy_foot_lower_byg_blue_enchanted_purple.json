@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:enchantedplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 10
         }
     ],
     "result": {

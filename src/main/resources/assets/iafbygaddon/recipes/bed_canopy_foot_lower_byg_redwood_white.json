@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:redwoodplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 0
         }
     ],
     "result": {

@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:willowplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 14
         }
     ],
     "result": {

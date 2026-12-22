@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:palm_planks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 11
         }
     ],
     "result": {

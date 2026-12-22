@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:ebonyplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 1
         }
     ],
     "result": {

@@ -32,8 +32,8 @@ public class CatalogContractTest {
         assertEquals(432, children(ROOT.resolve("blockstates")).size());
         assertEquals(1458, children(ROOT.resolve("models/block")).size());
         assertEquals(405, children(ROOT.resolve("models/item")).size());
-        assertEquals(2943, children(ROOT.resolve("recipes")).size());
-        assertEquals(2943, children(ROOT.resolve("advancements/recipes")).size());
+        assertEquals(3753, children(ROOT.resolve("recipes")).size());
+        assertEquals(3753, children(ROOT.resolve("advancements/recipes")).size());
         assertEquals(17, children(ROOT.resolve("lang")).size());
     }
     @Test public void allVanillaBedColoursHaveExplicitMappings() throws Exception {

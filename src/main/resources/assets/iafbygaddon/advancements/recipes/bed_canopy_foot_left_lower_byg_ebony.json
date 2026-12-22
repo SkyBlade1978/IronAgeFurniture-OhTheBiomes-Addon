@@ -11,7 +11,8 @@
             "conditions": {
                 "items": [
                     {
-                        "item": "iafbygaddon:bed_canopy_foot_lower_byg_ebony"
+                        "item": "iafbygaddon:bed_canopy_foot_lower_byg_ebony",
+                        "nbt": "{Color:\"red\"}"
                     }
                 ]
             }

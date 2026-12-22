@@ -19,12 +19,12 @@ tasks.register('verifyReleaseConfiguration') {
     group = 'verification'
     doLast {
         Map expected = [
-                mod_version: '0.4.0.112021', mod_group: 'zone.moddev.mc',
+                mod_version: '0.5.0.112021', mod_group: 'zone.moddev.mc',
                 mod_archive_name: 'iron-age-furniture-oh-the-biomes-addon', mod_id: 'iafbygaddon',
                 minecraft_version: '1.12.2', loader_name: 'forge', loader_code: '1',
                 forge_version: '14.23.5.2859', forge_version_range: '[14.23.5.2859,15)',
                 java_version: '8', java_toolchain_version: '8.0.502+7', gradle_java_version: '17',
-                ironagefurniture_version: '0.4.0.112021', byg_version: '1.7.1',
+                ironagefurniture_version: '0.5.0.112021', byg_version: '1.7.1',
                 curseforge_project_id: '1707176', mod_license: 'LGPL-2.1',
                 curseforge_required: 'ironagefurniture,oh-the-biomes-youll-go'
         ]
@@ -149,9 +149,9 @@ tasks.register('verifyResourceJson') {
         File advancementRoot = file('src/main/resources/assets/iafbygaddon/advancements/recipes')
         List<File> recipes = fileTree(recipeRoot) { include '*.json' }.files.sort { it.name }
         List<File> advancements = fileTree(advancementRoot) { include '*.json' }.files.sort { it.name }
-        if (recipes.size() != 2943 || advancements.size() != 2943
+        if (recipes.size() != 3753 || advancements.size() != 3753
                 || recipes.collect { it.name } != advancements.collect { it.name }) {
-            throw new GradleException("Expected matching inventories of 2943 recipes and advancements")
+            throw new GradleException("Expected matching inventories of 3753 recipes and advancements")
         }
         advancements.each { file ->
             String id = file.name - '.json'
@@ -261,6 +261,7 @@ tasks.register('verifyWorkflowPins') {
     doLast {
         List<File> workflows = fileTree('.github/workflows') { include '*.yml'; include '*.yaml' }.files.toList()
         if (workflows.size() < 4) throw new GradleException('Expected CI, CodeQL, wrapper, and release workflows')
+        workflows.addAll(fileTree('.github/actions') { include '**/action.yml', '**/action.yaml' }.files)
         workflows.each { file ->
             file.readLines('UTF-8').eachWithIndex { line, index ->
                 def match = line =~ /^\s*uses:\s*([^\s#]+)(?:\s*#.*)?$/

@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:cikaplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 11
         }
     ],
     "result": {

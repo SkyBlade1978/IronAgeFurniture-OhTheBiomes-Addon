@@ -9,6 +9,10 @@
         },
         {
             "item": "byg:jacarandaplanks"
+        },
+        {
+            "item": "minecraft:carpet",
+            "data": 6
         }
     ],
     "result": {
