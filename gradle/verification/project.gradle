@@ -294,6 +294,20 @@ tasks.register('verifyReleaseArtifacts') {
             throw new GradleException("Expected exactly ${expectedReleaseFiles.get()}, found ${actual}")
         }
         File mainJar = new File(libs, expectedReleaseFiles.get()[0])
+        File sourcesJar = new File(libs, expectedReleaseFiles.get()[1])
+        File resources = file('src/main/resources')
+        [mainJar, sourcesJar].each { archive ->
+            new ZipFile(archive).withCloseable { zip ->
+                fileTree(resources) { include 'assets/iafbygaddon/lang/*.lang' }.each { source ->
+                    String path = resources.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+                    def entry = zip.getEntry(path)
+                    def lines = entry == null ? null : zip.getInputStream(entry).withCloseable { it.readLines('UTF-8') }
+                    if (lines != source.readLines('UTF-8')) {
+                        throw new GradleException("Translation differs from source in ${archive.name}: ${path}")
+                    }
+                }
+            }
+        }
         new ZipFile(mainJar).withCloseable { zip ->
             List<String> names = zip.entries().collect { it.name }
             if (names.size() != names.toSet().size()) throw new GradleException('Duplicate main-jar entries')
@@ -311,7 +325,7 @@ tasks.register('verifyReleaseArtifacts') {
                 if (major != 52) throw new GradleException("${entry.name} is class version ${major}, expected 52")
             }
         }
-        new ZipFile(new File(libs, expectedReleaseFiles.get()[1])).withCloseable { zip ->
+        new ZipFile(sourcesJar).withCloseable { zip ->
             if (zip.getEntry('zone/moddev/mc/iafbygaddon/IAFOhTheBiomesAddon.java') == null) {
                 throw new GradleException('Sources jar is missing entry point')
             }
@@ -325,6 +339,7 @@ tasks.register('verifyReleaseArtifacts') {
 tasks.register('writeReleaseChecksums') {
     group = 'verification'
     dependsOn tasks.named('verifyReleaseArtifacts')
+    inputs.files fileTree(layout.buildDirectory.dir('libs')) { include '*.jar' }
     outputs.file layout.buildDirectory.file('release/SHA256SUMS')
     doLast {
         File libs = layout.buildDirectory.dir('libs').get().asFile

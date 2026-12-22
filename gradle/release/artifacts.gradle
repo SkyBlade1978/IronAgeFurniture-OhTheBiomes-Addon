@@ -51,12 +51,14 @@ ext.releaseJar = renamer.classes(tasks.named('jar', Jar)) {
     output = layout.buildDirectory.file("libs/${base.archivesName.get()}-${project.version}.jar")
 }
 tasks.named('sourcesJar', Jar) {
+    filteringCharset = 'UTF-8'
     archiveClassifier = 'sources'
     includeEmptyDirs = false
     filesMatching(archiveTextPatterns, normalizeArchiveLineEndings)
     manifest { attributes(['Maven-Artifact': "${project.group}:${base.archivesName.get()}:${project.version}:sources"]) }
 }
 tasks.named('javadocJar', Jar) {
+    filteringCharset = 'UTF-8'
     archiveClassifier = 'javadoc'
     filesMatching(archiveTextPatterns, normalizeArchiveLineEndings)
     manifest { attributes(['Maven-Artifact': "${project.group}:${base.archivesName.get()}:${project.version}:javadoc"]) }
